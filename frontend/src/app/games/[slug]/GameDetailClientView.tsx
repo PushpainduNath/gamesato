@@ -54,6 +54,7 @@ export interface GameDetailData {
   featured_mobile_url?: string | null;
   how_to_play?: string | null;
   orientation?: string | null;
+  target_device?: string | null;
 }
 
 export interface GridGameItem {
@@ -535,8 +536,8 @@ export default function GameDetailClientView({
         answer: `No downloads, installations, or app store accounts are ever needed. Simply click the play button and start enjoying ${game.title} directly in modern web browsers like Chrome, Safari, Edge, and Firefox.`
       },
       {
-        question: `Are these ${catName} games unblocked for school or office breaks?`,
-        answer: `Yes! Gamesato runs over high-speed, secure HTTPS protocols engineered for rapid loading and instant unblocked access, making it ideal for quick play sessions during study breaks or downtime.`
+        question: `Are these ${catName} games fast-loading for study or office breaks?`,
+        answer: `Yes! Gamesato runs over high-speed, secure HTTPS protocols engineered for rapid loading and instant browser play, making it ideal for quick play sessions during study breaks or downtime.`
       },
       {
         question: `How often are new ${catName} games added to Gamesato?`,
@@ -754,7 +755,13 @@ export default function GameDetailClientView({
                   </div>
                   <div style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '10px 14px', borderRadius: '10px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
                     <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Devices</div>
-                    <div style={{ fontSize: '0.95rem', fontWeight: 600, color: '#ffffff', marginTop: '2px' }}>Desktop, Mobile, Tablet, Chromebook</div>
+                    <div style={{ fontSize: '0.95rem', fontWeight: 600, color: '#ffffff', marginTop: '2px' }}>
+                      {game.target_device === 'MOBILE'
+                        ? 'Mobile-First (Phone, Tablet & PC)'
+                        : game.target_device === 'DESKTOP'
+                        ? 'Desktop-First (PC Keyboard, Mouse & Mobile)'
+                        : 'Desktop, Mobile, Tablet & Chromebook'}
+                    </div>
                   </div>
                   <div style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '10px 14px', borderRadius: '10px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
                     <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Technology</div>

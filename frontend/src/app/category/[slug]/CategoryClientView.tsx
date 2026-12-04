@@ -617,8 +617,8 @@ export default function CategoryClientView({
         answer: `No downloads, installations, or plugins are ever needed. Simply click any game card and start playing directly in modern browsers such as Google Chrome, Apple Safari, Microsoft Edge, and Firefox.`
       },
       {
-        question: `Are these ${catName} games unblocked for school or office breaks?`,
-        answer: `Yes! Gamesato runs over fast, lightweight HTTPS web protocols designed for instant access with minimal bandwidth, making it ideal for quick study sessions and leisure breaks.`
+        question: `Are these ${catName} games optimized for quick study or office breaks?`,
+        answer: `Yes! Gamesato runs over fast, lightweight HTTPS web protocols designed for instant browser play with minimal bandwidth, making it ideal for quick study sessions and leisure breaks.`
       },
       {
         question: `How often are new ${catName} games added?`,

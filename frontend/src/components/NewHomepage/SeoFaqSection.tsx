@@ -56,7 +56,7 @@ const DEFAULT_FAQS: FaqItem[] = [
     answer: "Yes! Gamesato features a dedicated library of 2-Player games where two people can play together locally on the same computer or laptop using shared keyboard controls (like WASD vs Arrow keys), as well as turn-based mobile challenges."
   },
   {
-    question: "Are Gamesato games unblocked for school or office breaks?",
+    question: "Are Gamesato games fast-loading for study or office breaks?",
     answer: "Gamesato games run on lightweight HTTPS web protocols designed for ultra-fast loading with minimal bandwidth. It is a safe, family-friendly destination perfect for unwinding during quick study sessions or office breaks."
   },
   {
@@ -158,7 +158,7 @@ export default function SeoFaqSection({ faqList, homeContent }: SeoFaqSectionPro
           <p className={styles.introParagraph}>
             Welcome to <strong>Gamesato</strong>, your ultimate destination for free online browser games. 
             Whether you have 5 minutes to spare on a coffee break or hours to master challenging levels, 
-            Gamesato delivers instant access to over 2,000+ curated HTML5 and WebGL games directly in your web browser. 
+            Gamesato delivers instant access to 200+ hand-picked HTML5 and WebGL games directly in your web browser. 
             No downloads, no storage clutter, no annoying installations—just pure, frictionless gaming.
           </p>
         </header>

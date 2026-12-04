@@ -231,10 +231,11 @@
 .description {
   font-size: 0.88rem;
   color: #ffffff;
-  line-height: 1.5;
+  line-height: 1.55;
   margin: 0;
   font-weight: 400;
   font-family: var(--font-sans);
+  white-space: pre-line;
 }
 
 /* Social actions row (Like, Dislike, Share) */

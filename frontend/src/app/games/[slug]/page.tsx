@@ -22,20 +22,25 @@ export async function generateMetadata(props: {
   
   try {
     const res = await query(
-      'SELECT title, description, thumbnail_url, category, meta_title, meta_description, meta_tags FROM games WHERE slug = $1',
+      "SELECT title, description, thumbnail_url, category, meta_title, meta_description, meta_tags FROM games WHERE slug = $1 AND status = 'published'",
       [slug]
     );
 
     if (res.rows.length === 0) {
       return {
         title: 'Game Not Found | Gamesato',
+        robots: {
+          index: false,
+          follow: false,
+        },
       };
     }
 
     const game = res.rows[0];
-    const seoTitle = game.meta_title?.trim()
+    const rawSeoTitle = game.meta_title?.trim()
       ? game.meta_title.trim()
-      : `${game.title} - Play Free Online ${game.category || 'HTML5'} Game on Gamesato`;
+      : `${game.title} - Play Free Online ${game.category || 'HTML5'} Game`;
+    const seoTitle = rawSeoTitle.replace(/\s*\|\s*Gamesato\s*$/i, '').trim();
     const seoDescription = game.meta_description?.trim()
       ? game.meta_description.trim()
       : game.description
@@ -47,7 +52,7 @@ export async function generateMetadata(props: {
           game.title,
           `play ${game.title} online`,
           `${game.title} free game`,
-          `${game.title} unblocked`,
+          `${game.title} browser game`,
           `free ${game.category || 'online'} games`,
           'HTML5 browser games',
           'Gamesato',

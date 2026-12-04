@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { 
   LayoutDashboard, Gamepad2, Users, ShieldCheck, 
   RotateCcw, LogOut, Layers, Search, Palette, Check, ChevronDown, FileText,
-  Sun, Moon, X, Mic, ImageIcon, Server
+  Sun, Moon, X, Mic, ImageIcon, Server, Globe, Bot, ExternalLink
 } from 'lucide-react';
 import styles from './layout.module.css';
 import CustomDialogModal, { DialogState } from '@/components/CustomDialogModal';
@@ -332,6 +332,57 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </nav>
 
         <div className={styles.sidebarFooter}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '8px', width: '100%', boxSizing: 'border-box' }}>
+            <a
+              href="/sitemap.xml"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.actionBtn}
+              style={{
+                justifyContent: 'center',
+                padding: '0.55rem 0.35rem',
+                gap: '4px',
+                minWidth: 0,
+                boxSizing: 'border-box',
+                fontSize: '0.76rem',
+                color: '#2dd4bf',
+                borderColor: 'rgba(20, 184, 166, 0.3)',
+                background: 'rgba(20, 184, 166, 0.06)',
+                textDecoration: 'none',
+                whiteSpace: 'nowrap',
+              }}
+              title="Open /sitemap.xml in new tab"
+            >
+              <Globe size={13} style={{ flexShrink: 0 }} />
+              <span>Sitemap</span>
+              <ExternalLink size={11} style={{ flexShrink: 0 }} />
+            </a>
+            <a
+              href="/robots.txt"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.actionBtn}
+              style={{
+                justifyContent: 'center',
+                padding: '0.55rem 0.35rem',
+                gap: '4px',
+                minWidth: 0,
+                boxSizing: 'border-box',
+                fontSize: '0.76rem',
+                color: '#38bdf8',
+                borderColor: 'rgba(56, 189, 248, 0.3)',
+                background: 'rgba(56, 189, 248, 0.06)',
+                textDecoration: 'none',
+                whiteSpace: 'nowrap',
+              }}
+              title="Open /robots.txt in new tab"
+            >
+              <Bot size={13} style={{ flexShrink: 0 }} />
+              <span>Robots</span>
+              <ExternalLink size={11} style={{ flexShrink: 0 }} />
+            </a>
+          </div>
+
           <button 
             onClick={handleFlushCache} 
             disabled={flushing}

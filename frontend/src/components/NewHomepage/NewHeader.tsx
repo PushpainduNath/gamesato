@@ -233,7 +233,7 @@ export default function NewHeader({
             ref={searchInputRef}
             type="text"
             className={styles.searchInput}
-            placeholder="Search 1,000+ free online games..."
+            placeholder="Search 200+ free online games..."
             value={searchQuery}
             onChange={(e) => {
               onSearchChange(e.target.value);

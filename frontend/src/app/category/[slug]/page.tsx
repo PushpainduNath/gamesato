@@ -20,7 +20,7 @@ export async function generateMetadata(props: {
   let metaKeywords = [
     `free ${catName.toLowerCase()} games`,
     `online ${catName.toLowerCase()} games`,
-    `play ${catName.toLowerCase()} games unblocked`,
+    `play ${catName.toLowerCase()} games online`,
     'HTML5 browser games',
     'Gamesato',
   ];
@@ -43,15 +43,17 @@ export async function generateMetadata(props: {
     console.error('Error generating category metadata:', err);
   }
 
+  const cleanMetaTitle = metaTitle.replace(/\s*\|\s*Gamesato\s*$/i, '').trim();
+
   return {
-    title: metaTitle,
+    title: cleanMetaTitle,
     description: metaDescription,
     keywords: metaKeywords,
     alternates: {
       canonical: `/category/${slug}`,
     },
     openGraph: {
-      title: metaTitle,
+      title: `${cleanMetaTitle} | Gamesato`,
       description: metaDescription,
       url: `${siteUrl}/category/${slug}`,
       siteName: 'Gamesato',

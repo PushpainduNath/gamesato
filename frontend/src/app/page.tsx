@@ -259,14 +259,14 @@ export default async function HomePage() {
   const effectiveFaqs = faqList.length > 0 ? faqList : [
     {
       question: 'What are the best free online games on Gamesato?',
-      answer: 'Top games on Gamesato include Subway Surfers, Bounce Tales, Bouncemasters, Stick War, and 100+ curated HTML5 action, racing, sports, and puzzle games. All games are 100% free with no downloads required.',
+      answer: 'Top curated games on Gamesato include Subway Surfers, Bounce Tales, Bouncemasters, Stick War, and 200 hand-picked HTML5 action, racing, sports, puzzle, and arcade games. All games are 100% free with no downloads required.',
     },
     {
       question: 'Can I play free HTML5 games without downloading or installing anything?',
       answer: 'Yes! Every game on Gamesato is an instant-play HTML5 & WebGL game that runs directly inside your web browser on desktop, tablet, and mobile phones.',
     },
     {
-      question: 'Is Gamesato free and unblocked on mobile and desktop?',
+      question: 'Is Gamesato completely free on mobile and desktop?',
       answer: 'Yes, Gamesato is completely free to play on Android, iPhone, iPad, Chromebook, Windows, and Mac browsers with fast HTTPS streaming.',
     },
   ];

@@ -388,6 +388,7 @@
   font-size: 0.96rem;
   line-height: 1.7;
   font-family: var(--font-sans);
+  white-space: pre-line;
 }
 
 /* ----------------- HOW TO PLAY CARD ----------------- */
