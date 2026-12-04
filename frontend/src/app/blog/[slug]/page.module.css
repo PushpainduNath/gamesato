@@ -28,7 +28,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .contentArea {
@@ -317,10 +317,18 @@
 
 .articleSidebar {
   position: sticky;
-  top: 90px;
+  top: 84px;
+  align-self: start;
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
+  scrollbar-width: none;
   display: flex;
   flex-direction: column;
   gap: 18px;
+}
+
+.articleSidebar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Table of Contents */

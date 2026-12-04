@@ -129,7 +129,16 @@ export default function BlogClientView({
     const updatedHtml = blog.content.replace(
       /<h2([^>]*)>(.*?)<\/h2>/gi,
       (match, attrs, textContent) => {
-        const cleanText = textContent.replace(/<[^>]+>/g, '').trim();
+        const cleanText = textContent
+          .replace(/<[^>]+>/g, '')
+          .replace(/&amp;/g, '&')
+          .replace(/&ndash;/g, '–')
+          .replace(/&mdash;/g, '—')
+          .replace(/&rsquo;/g, '’')
+          .replace(/&lsquo;/g, '‘')
+          .replace(/&quot;/g, '"')
+          .replace(/&#39;/g, "'")
+          .trim();
         const id = `heading-${index}`;
         headings.push({ id, text: cleanText });
         index++;
@@ -357,7 +366,7 @@ export default function BlogClientView({
                   </div>
                   <h4 className={styles.playCardTitle}>Play Instant Games</h4>
                   <p className={styles.playCardText}>
-                    Ready for action? Jump straight into thousands of free browser games with zero downloads.
+                    Ready for action? Jump straight into 200+ curated free browser games with zero downloads.
                   </p>
                   <Link href="/" className={styles.playCardBtn}>
                     <span>Play Games Free</span>
